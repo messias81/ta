@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nosso Amor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  margin:0;
+  padding:60px 0;
+  background:linear-gradient(180deg,#140016,#1a001f);
+  font-family:"Segoe UI", Arial, sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  color:#fff;
+}
+
+/* TÍTULO */
+.page-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:30px;
+  margin-bottom:30px;
+}
+.page-title i{color:#ff4d6d;}
+
+/* CARROSSEL */
+.carousel{
+  width:380px;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
+  margin-bottom:40px;
+  background:#fff;
+}
+.carousel-track{
+  display:flex;
+  width:100%;
+  transition:transform .6s ease;
+}
+
+.carousel img{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+}
+.carousel-controls{
+  display:flex;
+  justify-content:space-between;
+  padding:16px 24px;
+}
+.carousel-btn{
+  border:none;
+  background:none;
+  font-size:24px;
+  cursor:pointer;
+  color:#444;
+}
+
+
+
+
+.carousel img{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+  flex-shrink:0; /* <<< ADICIONE ESTA LINHA */
+}
+
+.carousel{
+  overflow:hidden;
+}
+
+
+
+
+
+/* CARTA */
+.carta{
+  width:380px;
+  margin-bottom:30px;
+  padding:30px 28px;
+  background:rgba(255,255,255,0.03);
+  border-radius:18px;
+  box-shadow:0 0 25px rgba(255,77,109,.15);
+}
+.carta p{
+  font-size:15.5px;
+  line-height:1.8;
+  color:#ffd6e0;
+  margin-bottom:18px;
+}
+.carta strong{color:#ff4d6d;}
+
+/* FOTO FINAL */
+.single-photo{
+  width:380px;
+  margin-bottom:18px;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 0 30px rgba(255,77,109,.25);
+}
+.single-photo img{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+}
+
+/* TEXTO DA FOTO */
+.photo-text{
+  width:380px;
+  margin-bottom:35px;
+  padding:22px 24px;
+  background:rgba(255,255,255,0.03);
+  border-radius:18px;
+  box-shadow:0 0 20px rgba(255,77,109,.15);
+  text-align:center;
+}
+.photo-text p{
+  font-size:15.5px;
+  line-height:1.8;
+  color:#ffd6e0;
+  margin-bottom:14px;
+}
+.photo-text strong{color:#ffb3c1;}
+.photo-text .verse{
+  font-style:italic;
+  font-size:14.5px;
+  color:#fff;
+}
+
+/* PROMESSAS */
+.promise-box{
+  width:380px;
+  text-align:center;
+}
+.promise-btn{
+  background:none;
+  border:1px solid #ff4d6d;
+  color:#ffb3c1;
+  padding:10px 18px;
+  border-radius:30px;
+  cursor:pointer;
+}
+.promise-btn:hover{
+  background:#ff4d6d;
+  color:#120016;
+}
+.promise-text{
+  margin-top:20px;
+  font-size:16px;
+  line-height:1.7;
+  color:#ffd6e0;
+  min-height:70px;
+}
+
+/* EFEITO FINAL */
+.final-love{
+  font-size:22px;
+  color:#ffffff;
+  font-weight:bold;
+  animation:pulseGlow 1.8s infinite;
+  text-shadow:0 0 10px rgba(255,255,255,0.8),
+              0 0 20px rgba(255,255,255,0.6);
+}
+
+@keyframes pulseGlow{
+  0%{transform:scale(1);opacity:1;}
+  50%{transform:scale(1.08);opacity:.85;}
+  100%{transform:scale(1);opacity:1;}
+}
+
+/* ====== 🎵 CARD MÚSICA (ADICIONADO) ====== */
+.music-card{
+  width:380px;
+  background:linear-gradient(180deg,#2a0033,#120016);
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 0 30px rgba(255,105,180,.25);
+  position:relative;
+  margin-bottom:35px;
+}
+.music-card .top{display:flex;align-items:center;}
+.music-card .cover{
+  width:70px;height:70px;border-radius:10px;overflow:hidden;
+}
+.music-card .cover img{width:100%;height:100%;object-fit:cover;}
+.music-card .info{margin-left:12px;}
+.music-card .title{font-size:15px;font-weight:bold;}
+.music-card .artist{font-size:13px;color:#bbb;margin-top:4px;}
+.music-card .play-btn{
+  position:absolute;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:#000;
+  border:none;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,111,145,.7);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =======================
+   CORAÇÕES CAINDO
+======================= */
+.hearts-container{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+.heart{
+  position:absolute;
+  top:-10%;
+  width:18px;
+  height:18px;
+  background:linear-gradient(135deg,#ff4d6d,#ff9bb3);
+  transform:rotate(45deg);
+  animation:cair linear infinite;
+  filter:drop-shadow(0 0 10px rgba(255,77,109,.8));
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:inherit;
+  border-radius:50%;
+}
+
+.heart::before{ top:-9px; }
+.heart::after{ left:-9px; }
+
+@keyframes cair{
+  from{ transform:translateY(-10vh) rotate(45deg); }
+  to{ transform:translateY(110vh) rotate(405deg); }
+}
+
+
+
+
+
+
+
+
+
+</style>
+</head>
+
+<body>
+
+
+
+
+
+<div class="hearts-container"></div>
+
+
+
+<div class="page-title">
+  <i class="fas fa-heart"></i>
+  Nosso Amor
+</div>
+
+<!-- CARROSSEL -->
+<div class="carousel">
+  <div class="carousel-track" id="track">
+    <img src="WhatsApp Image 2026-02-02 at 20.27.21.jpeg">
+    <img src="janeiro 1.jpeg">
+    <img src="WhatsApp Image 2026-02-02 at 20.27.21 (4).jpeg">
+    <img src="WhatsApp Image 2026-02-02 at 20.27.21 (3).jpeg">
+    <img src="WhatsApp Image 2026-02-02 at 20.27.21 (2).jpeg">
+    <img src="vinho.jpeg">
+  </div>
+</div>
+
+<!-- ====== 🎵 MÚSICA (ADICIONADA LOGO ABAIXO DO CARROSSEL) ====== -->
+<div class="music-card">
+  <div class="top">
+    <div class="cover">
+      <img src="Foto.jpeg">
+    </div>
+    <div class="info">
+      <div class="title">Vem Cá</div>
+      <div class="artist">Amor</div>
+    </div>
+  </div>
+  <button id="playBtn" class="play-btn">
+    <i id="icon" class="fas fa-play"></i>
+  </button>
+  <audio id="audio" src="Vem Cá - Pelé MilFlows (Prod. Volp & Rafa Valle) [lV2plyhSRBU].mp3"></audio>
+</div>
+
+<!-- CARTA -->
+<div class="carta">
+  <p>Hoje a gente completa <strong>1 ano juntos</strong> e eu ainda me pego sorrindo
+  só de pensar em tudo que vivemos até aqui. Feliz 1 ano pra nós, pra nossa
+  história e pra esse amor que começou simples e hoje é tudo pra mim.</p>
+
+  <p>Eu sou muito grato por você. Por cada conversa, cada risada e cada abraço
+  que me trouxe paz. Você transformou meus dias e me ensinou o que é amar de verdade.</p>
+
+  <p>Também preciso te pedir desculpa. Pelos momentos em que eu errei e pelas vezes
+  em que estraguei coisas que poderiam ter sido bonitas. Eu reconheço minhas falhas
+  porque você vale todo esforço do mundo.</p>
+
+  <p>Eu te amo com verdade. Te quero hoje, amanhã e em todos os dias que vierem.
+  Obrigado por esse 1 ano. Obrigado por ser você.</p>
+
+  <p><strong>Eu te amo. Pra sempre. 💖</strong></p>
+</div>
+
+<!-- FOTO FINAL -->
+<div class="single-photo">
+  <img src="j.jpeg">
+</div>
+
+<!-- TEXTO DA FOTO -->
+<div class="photo-text">
+  <p>
+    Essa foto representa muito mais do que um momento. Ela mostra nossa luta,
+    nossa cumplicidade e todo o amor que temos um pelo outro.
+    Hoje celebramos <strong>1 ano juntos</strong> e eu só tenho a agradecer a você
+    por cada sorriso e cada instante compartilhado.
+  </p>
+
+  <p>
+    Te amo muito e esse momento vai ficar marcado no meu coração para sempre. 🤍
+  </p>
+
+  <p class="verse">
+    “O amor é paciente, o amor é bondoso; não inveja, não se vangloria,
+    não se orgulha.”<br>
+    <strong>1 Coríntios 13:4 🤍</strong>
+  </p>
+</div>
+
+<!-- PROMESSAS -->
+<div class="promise-box">
+  <button class="promise-btn" onclick="nextPromise()">
+    Clique aqui para ver algo que eu prometo todos os dias
+  </button>
+  <div class="promise-text" id="promiseText"></div>
+</div>
+
+<script>
+const promises = [
+  "Eu prometo te escolher mesmo nos dias difíceis.",
+  "Eu prometo cuidar do que a gente construiu com tanto carinho.",
+  "Eu prometo aprender com meus erros e tentar ser melhor por nós.",
+  "Eu prometo te amar do meu jeito todos os dias.",
+  "Eu prometo que você sempre vai ser meu lugar seguro.",
+  "Eu não prometo perfeição. Eu prometo amor de verdade.",
+  "EU TE VIVO AMOR 🤍"
+];
+
+let p = 0;
+let typing = false;
+
+function typeText(el, text, speed = 40, onFinish) {
+  el.innerHTML = "";
+  let i = 0;
+  typing = true;
+
+  const interval = setInterval(() => {
+    el.innerHTML += text.charAt(i);
+    i++;
+
+    if (i >= text.length) {
+      clearInterval(interval);
+      typing = false;
+      if (onFinish) onFinish();
+    }
+  }, speed);
+}
+
+function nextPromise() {
+  if (typing || p >= promises.length) return;
+
+  const box = document.getElementById("promiseText");
+  box.classList.remove("final-love");
+
+  const text = promises[p];
+
+  if (text === "EU TE VIVO AMOR 🤍") {
+    typeText(box, text, 40, () => {
+      requestAnimationFrame(() => {
+        box.classList.add("final-love");
+      });
+    });
+  } else {
+    typeText(box, text);
+  }
+
+  p++;
+}
+
+/* 🎵 MÚSICA */
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const icon = document.getElementById("icon");
+
+playBtn.onclick = () => {
+  if (audio.paused) {
+    audio.play();
+    icon.className = "fas fa-pause";
+  } else {
+    audio.pause();
+    icon.className = "fas fa-play";
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+// =======================
+// CORAÇÕES CAINDO
+// =======================
+const heartsContainer = document.querySelector(".hearts-container");
+
+if (heartsContainer) {
+  function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 4 + 6 + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 10000);
+  }
+
+  setInterval(criarCoracao, 300);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// =======================
+// CARROSSEL AUTOMÁTICO (SEGURO)
+// =======================
+(function () {
+  const track = document.getElementById("track");
+  if (!track) return;
+
+  const slides = track.children;
+  const total = slides.length;
+
+  // clona a primeira imagem
+  const firstClone = slides[0].cloneNode(true);
+  track.appendChild(firstClone);
+
+  let index = 0;
+
+  setInterval(() => {
+    index++;
+    track.style.transition = "transform .6s ease";
+    track.style.transform = `translateX(-${index * 100}%)`;
+
+    // quando chegar no clone, volta pro início sem animação
+    if (index === total) {
+      setTimeout(() => {
+        track.style.transition = "none";
+        track.style.transform = "translateX(0)";
+        index = 0;
+      }, 600);
+    }
+  }, 3500); // tempo equilibrado
+})();
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+
+</body>
+</html>
